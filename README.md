@@ -20,15 +20,23 @@
 | Layer | Technologies |
 
 | **Frontend** | HTML5, CSS3 (Custom Properties, Flexbox/Grid), Vanilla JavaScript (ES6+), Lucide Icons, Inter Typography[cite: 2, 4] |
+
 | **Backend** | Python 3, Flask, Werkzeug Security |
+
 | **Database** | SQLite 3 (6-table relational schema with Foreign Key constraints) |
 
 ## Project Structure
 
 flowly/
+
 ├── app.py              # Flask server, SQLite schema initialization, seed data & REST APIs
+
 ├── index.html          # Single-page application shell, workspace views & modals
+
 ├── style.css           # Design tokens, dark/light themes & responsive grid layouts
+
 ├── script.js           # Client-side state controllers, drag-and-drop & calendar engine
+
 ├── requirements.txt    # Python dependencies
+
 └── .gitignore          # Excludes local SQLite DB, venv, and cache files
