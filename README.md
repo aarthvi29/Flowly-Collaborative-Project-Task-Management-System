@@ -32,10 +32,61 @@
 ## Project Structure
 
 ```text
-flowly/
+Flowly-Collaborative-Project-Task-Management-System/
 ├── app.py              # Flask server, SQLite schema initialization, seed data & REST APIs
 ├── index.html          # Single-page application shell, workspace views & modals
 ├── style.css           # Design tokens, dark/light themes & responsive grid layouts
 ├── script.js           # Client-side state controllers, drag-and-drop & calendar engine
 ├── requirements.txt    # Python dependencies
 └── .gitignore          # Excludes local SQLite DB, venv, and cache files
+
+
+```
+
+## Local Setup & Execution
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/aarthvigupta/Flowly—Collaborative-Project-Task-Management-System.git
+   cd Flowly-Collaborative-Project-Task-Management-System
+   ```
+
+2. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv venv
+   # Windows:
+   venv\Scripts\activate
+   # macOS / Linux:
+   source venv/bin/activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Run the application:**
+   ```bash
+   python app.py
+   ```
+   *(The SQLite database `flowly.db` and initial workspace seed data are created automatically on first launch.)*
+
+5. **Open in browser:**  
+   Visit `[http://127.0.0.1:5000](http://127.0.0.1:5000)` and log in using the demo account:
+   - **Email:** `aarthvi@example.com`
+   - **Password:** `flowy123`
+
+---
+
+## REST API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/login` | Validates credentials and initializes user session |
+| `POST` | `/api/auth/logout` | Clears active user session |
+| `GET` | `/api/dashboard/stats` | Returns total projects, tasks, completion %, and overdue count |
+| `GET / POST` | `/api/projects` | Fetches filtered projects or creates a new project |
+| `GET / POST` | `/api/tasks` | Lists tasks by project or creates a validated task |
+| `PATCH` | `/api/tasks/<id>/status` | Updates task workflow column status |
+| `GET / POST` | `/api/calendar` | Fetches or creates scheduled calendar events |
+| `GET / POST` | `/api/messages` | Retrieves or sends direct team messages |
