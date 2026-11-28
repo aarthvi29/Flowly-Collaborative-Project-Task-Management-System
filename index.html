@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowly — Manage projects. Move work forward.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="dark" data-density="compact">
+
+<!-- =================== LANDING PAGE =================== -->
+<div id="view-landing" class="landing">
+  <div class="landing-nav">
+    <div class="brand" style="padding:0;"><div class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l6 6L20 6"/></svg></div>Flowly</div>
+    <div class="links"><a>Features</a><a>Pricing</a><a>Blog</a><a>Contact</a></div>
+    <div style="display:flex;gap:10px;align-items:center;"><a href="#login" onclick="goto('login'); return false;" style="font-weight:600;font-size:14px;">Login</a><a class="btn-primary" onclick="goto('login')">Get Started</a></div>
+  </div>
+  <div class="landing-hero">
+    <div class="landing-hero-content">
+      <h1>Manage projects.<br>Move work forward.</h1>
+      <p>Plan, collaborate and track everything from one beautiful workspace built for fast-moving teams.</p>
+      <div style="display:flex;gap:12px;">
+        <button class="btn-primary" onclick="goto('login')">Get Started</button>
+        <button class="btn-secondary">▶ Watch Demo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== LOGIN PAGE =================== -->
+<div id="view-login" class="login-wrap hidden">
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:22px;">
+      <div class="logo" style="margin:0 auto 12px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l6 6L20 6"/></svg></div>
+      <div style="font-weight:800;font-size:20px;">Welcome back 👋</div>
+      <div style="color:var(--ink-600);font-size:13.5px;">Please login to your account</div>
+    </div>
+    <div style="background:var(--violet-50);border:1px solid var(--violet-200);border-radius:9px;padding:10px 14px;font-size:12.5px;color:var(--violet-700);margin-bottom:16px;">
+      Demo login &nbsp;·&nbsp; <b>aarthvi@example.com</b> / <b>flowy123</b>
+    </div>
+    <div id="login-error" class="hidden" style="background:#fde8ec;color:var(--red);border-radius:9px;padding:10px 14px;font-size:12.5px;margin-bottom:14px;"></div>
+    <label class="field-label">Email address</label>
+    <input class="field-input" id="login-email" placeholder="Enter your email">
+    <label class="field-label">Password</label>
+    <input class="field-input" id="login-password" type="password" placeholder="Enter your password">
+    <button class="btn-primary" id="login-button" style="width:100%;justify-content:center;margin-bottom:14px;" onclick="attemptLogin()">Login</button>
+    <div style="text-align:center;color:var(--ink-400);font-size:12px;margin-bottom:14px;">OR</div>
+    <button class="btn-secondary" style="width:100%;">Continue with Google</button>
+    <div style="text-align:center;font-size:13px;color:var(--ink-600);margin-top:18px;">Don't have an account? <a style="color:var(--violet-600);font-weight:600;">Sign up</a></div>
+  </div>
+</div>
+
+<!-- =================== APP SHELL =================== -->
+<div id="view-app" class="app hidden">
+  <div class="sidebar">
+    <div class="brand"><div class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l6 6L20 6"/></svg></div>Flowly</div>
+    <div class="nav-item" data-page="dashboard" onclick="setActive('dashboard')">📊 Dashboard</div>
+    <div class="nav-item" data-page="projects" onclick="setActive('projects')">📁 Projects</div>
+    <div class="nav-item" data-page="board" onclick="setActive('board')">🗂️ My Tasks</div>
+    <div class="nav-item" data-page="calendar" onclick="setActive('calendar')">📅 Calendar</div>
+    <div class="nav-item" data-page="analytics" onclick="setActive('analytics')">📈 Analytics</div>
+    <div class="nav-item" data-page="team" onclick="setActive('team')">👥 Team</div>
+    <div class="nav-item" data-page="messages" onclick="setActive('messages')">💬 Messages</div>
+    <div class="nav-section-label">General</div>
+    <div class="nav-item" data-page="notifications" onclick="setActive('notifications')">🔔 Notifications</div>
+    <div class="nav-item" data-page="settings" onclick="setActive('settings')">⚙️ Settings</div>
+    <div class="sidebar-footer">
+      <div class="avatar">A</div>
+      <div style="min-width:0;">
+        <div style="font-weight:700;font-size:13px;">Aarthvi</div>
+        <div style="font-size:11.5px;color:var(--ink-600);">aarthvi@example.com</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="global-search" type="search" placeholder="Search anything..." aria-label="Search projects, tasks, calendar, and messages" autocomplete="off">
+      </div>
+      <div class="topbar-right">
+        <button class="shortcut-help-button" type="button" onclick="toggleShortcutHelp()" aria-label="Show keyboard shortcuts">Shortcuts <kbd>?</kbd></button>
+        <div class="icon-btn" onclick="setActive('notifications')">🔔<span class="dot-badge"></span></div>
+        <button class="icon-btn" type="button" onclick="setActive('messages')" aria-label="Open messages">💬</button>
+        <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="setActive('settings')">
+          <div class="avatar" style="width:32px;height:32px;font-size:12px;">A</div>
+          <span style="font-weight:600;font-size:13.5px;">Aarthvi ▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <div class="page" id="page-dashboard">
+      <div class="page-head"><div><h1 class="page-title">Good morning, Aarthvi 👋</h1><p class="page-sub">Here's what's happening with your projects today.</p></div></div>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="card stat-card"><div class="stat-icon" style="background:var(--violet-100);color:var(--violet-600);">📁</div><div><div class="stat-num">8</div><div class="stat-label">Total Projects</div></div></div>
+        <div class="card stat-card"><div class="stat-icon" style="background:#e6f7ee;color:var(--green);">✅</div><div><div class="stat-num">24</div><div class="stat-label">My Tasks</div></div></div>
+        <div class="card stat-card"><div class="stat-icon" style="background:#eaf1ff;color:var(--blue);">📈</div><div><div class="stat-num">68%</div><div class="stat-label">Completed</div></div></div>
+        <div class="card stat-card"><div class="stat-icon" style="background:#fde8ec;color:var(--red);">⏰</div><div><div class="stat-num">5</div><div class="stat-label">Overdue</div></div></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:14px;">My Tasks</div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ink-200);"><span>🐞 Fix login bug</span><span class="tag tag-high">High</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ink-200);"><span>🔌 API integration</span><span class="tag tag-medium">Medium</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ink-200);"><span>🎨 UI Design Review</span><span class="tag tag-low">Low</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;"><span>🗄️ Database setup</span><span class="status-pill status-done">Done</span></div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:14px;">Project Progress</div>
+          <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Website Redesign</span><span>75%</span></div><div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div></div>
+          <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Mobile App</span><span>45%</span></div><div class="progress-bar"><div class="progress-fill" style="width:45%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Dashboard UI</span><span>90%</span></div><div class="progress-bar"><div class="progress-fill" style="width:90%;"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <div class="page hidden" id="page-projects">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">My Projects</h1>
+          <p class="page-sub">Track priorities, progress, and team momentum across your portfolio.</p>
+        </div>
+        <button class="btn-primary" onclick="openModal()">+ New Project</button>
+      </div>
+
+      <div class="project-summary">
+        <div class="project-summary-card">
+          <div class="summary-label">Active Projects</div>
+          <div class="summary-value">08</div>
+          <div class="summary-trend up">+2 this month</div>
+        </div>
+        <div class="project-summary-card">
+          <div class="summary-label">Tasks Done</div>
+          <div class="summary-value">146</div>
+          <div class="summary-trend up">+18% vs last month</div>
+        </div>
+        <div class="project-summary-card">
+          <div class="summary-label">Team Capacity</div>
+          <div class="summary-value">82%</div>
+          <div class="summary-trend">Healthy workload</div>
+        </div>
+        <div class="project-summary-card">
+          <div class="summary-label">Upcoming Deadlines</div>
+          <div class="summary-value">05</div>
+          <div class="summary-trend">Next 7 days</div>
+        </div>
+      </div>
+
+      <div class="tabs project-tabs" style="margin-bottom:18px;">
+        <div class="tab active" data-filter="all" onclick="setProjectFilter('all')">All</div>
+        <div class="tab" data-filter="active" onclick="setProjectFilter('active')">Active</div>
+        <div class="tab" data-filter="completed" onclick="setProjectFilter('completed')">Completed</div>
+        <div class="tab" data-filter="onhold" onclick="setProjectFilter('onhold')">On Hold</div>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card" data-status="active" onclick="setActive('board')">
+          <div class="project-card-head">
+            <div>
+              <div class="project-name">Website Redesign</div>
+              <div class="project-tagline">Brand refresh + conversion improvements</div>
+            </div>
+            <span class="project-status active">Active</span>
+          </div>
+          <div class="project-progress-meta"><span>Progress</span><strong>75%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div>
+          <div class="project-meta-row">
+            <div class="project-team"><span class="member-dot">A</span><span class="member-dot">R</span><span class="member-dot">P</span><span class="member-dot more">+2</span></div>
+            <div class="project-date">Due Aug 30</div>
+          </div>
+          <div class="project-footer">
+            <span>5 tasks pending</span>
+            <span>₹1.8L budget</span>
+          </div>
+        </div>
+
+        <div class="project-card" data-status="active" onclick="setActive('board')">
+          <div class="project-card-head">
+            <div>
+              <div class="project-name">Mobile App</div>
+              <div class="project-tagline">Android & iOS planning sprint</div>
+            </div>
+            <span class="project-status active">Active</span>
+          </div>
+          <div class="project-progress-meta"><span>Progress</span><strong>45%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:45%;"></div></div>
+          <div class="project-meta-row">
+            <div class="project-team"><span class="member-dot">A</span><span class="member-dot">K</span><span class="member-dot">N</span><span class="member-dot more">+1</span></div>
+            <div class="project-date">Due Sep 12</div>
+          </div>
+          <div class="project-footer">
+            <span>9 tasks pending</span>
+            <span>₹2.4L budget</span>
+          </div>
+        </div>
+
+        <div class="project-card" data-status="completed" onclick="setActive('board')">
+          <div class="project-card-head">
+            <div>
+              <div class="project-name">HR Dashboard</div>
+              <div class="project-tagline">People analytics and reporting</div>
+            </div>
+            <span class="project-status completed">Completed</span>
+          </div>
+          <div class="project-progress-meta"><span>Progress</span><strong>96%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:96%;background:var(--green);"></div></div>
+          <div class="project-meta-row">
+            <div class="project-team"><span class="member-dot">R</span><span class="member-dot">N</span><span class="member-dot">P</span></div>
+            <div class="project-date">Completed Aug 28</div>
+          </div>
+          <div class="project-footer">
+            <span>Launch approved</span>
+            <span>₹1.1L budget</span>
+          </div>
+        </div>
+
+        <div class="project-card" data-status="active" onclick="setActive('board')">
+          <div class="project-card-head">
+            <div>
+              <div class="project-name">Marketing Site</div>
+              <div class="project-tagline">Demand generation and landing pages</div>
+            </div>
+            <span class="project-status active">Active</span>
+          </div>
+          <div class="project-progress-meta"><span>Progress</span><strong>62%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:62%;"></div></div>
+          <div class="project-meta-row">
+            <div class="project-team"><span class="member-dot">P</span><span class="member-dot">A</span><span class="member-dot">K</span><span class="member-dot more">+1</span></div>
+            <div class="project-date">Due Sep 05</div>
+          </div>
+          <div class="project-footer">
+            <span>3 tasks pending</span>
+            <span>₹1.3L budget</span>
+          </div>
+        </div>
+
+        <div class="project-card" data-status="onhold" onclick="setActive('board')">
+          <div class="project-card-head">
+            <div>
+              <div class="project-name">E-commerce App</div>
+              <div class="project-tagline">Shop flow and checkout optimization</div>
+            </div>
+            <span class="project-status onhold">On Hold</span>
+          </div>
+          <div class="project-progress-meta"><span>Progress</span><strong>31%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:31%;background:#f5a524;"></div></div>
+          <div class="project-meta-row">
+            <div class="project-team"><span class="member-dot">A</span><span class="member-dot">R</span><span class="member-dot">K</span></div>
+            <div class="project-date">Waiting on vendor</div>
+          </div>
+          <div class="project-footer">
+            <span>Blocked by approval</span>
+            <span>₹3.2L budget</span>
+          </div>
+        </div>
+
+        <div class="project-card" data-status="active" onclick="setActive('board')">
+          <div class="project-card-head">
+            <div>
+              <div class="project-name">Design System</div>
+              <div class="project-tagline">Reusable components and tokens</div>
+            </div>
+            <span class="project-status active">Active</span>
+          </div>
+          <div class="project-progress-meta"><span>Progress</span><strong>80%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:80%;"></div></div>
+          <div class="project-meta-row">
+            <div class="project-team"><span class="member-dot">P</span><span class="member-dot">N</span><span class="member-dot">A</span></div>
+            <div class="project-date">Due Aug 20</div>
+          </div>
+          <div class="project-footer">
+            <span>2 tasks pending</span>
+            <span>₹95K budget</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- BOARD / LIST / CALENDAR / TIMELINE (shared tabs) ---------- -->
+    <div class="page hidden" id="page-board">
+      <div class="page-head"><div><h1 class="page-title">Website Redesign</h1><p class="page-sub">Track tasks across board, list, and timeline views.</p></div><button class="btn-primary" type="button" onclick="openTaskModal()">+ Add Task <kbd>N</kbd></button></div>
+      <div class="tabs" style="margin-bottom:18px;">
+        <div class="tab active" data-tab="kanban" onclick="setTab('kanban')">Board</div>
+        <div class="tab" data-tab="list" onclick="setTab('list')">List</div>
+        <div class="tab" data-tab="gantt" onclick="setTab('gantt')">Timeline</div>
+      </div>
+
+      <div id="tab-kanban" class="kanban">
+        <div class="kanban-col"><div class="kanban-col-head">Backlog <span class="kanban-count">2</span></div>
+          <div class="kanban-card" onclick="setActive('task')"><div class="title">Competitor Analysis</div><span class="tag tag-medium">Medium</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Rahul</span></div></div>
+          <div class="kanban-card"><div class="title">User Research</div><span class="tag tag-low">Low</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Priya</span></div></div>
+        </div>
+        <div class="kanban-col"><div class="kanban-col-head">To Do <span class="kanban-count">3</span></div>
+          <div class="kanban-card"><div class="title">Wireframe Design</div><span class="tag tag-high">High</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Priya</span></div></div>
+          <div class="kanban-card" onclick="setActive('task')"><div class="title">API Integration</div><span class="tag tag-high">High</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Rahul</span></div></div>
+          <div class="kanban-card"><div class="title">Create Style Guide</div><span class="tag tag-medium">Medium</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Karan</span></div></div>
+        </div>
+        <div class="kanban-col"><div class="kanban-col-head">In Progress <span class="kanban-count">2</span></div>
+          <div class="kanban-card"><div class="title">Homepage UI</div><span class="tag tag-high">High</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Aarthvi</span></div></div>
+          <div class="kanban-card"><div class="title">Database Setup</div><span class="tag tag-medium">Medium</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Aarthvi</span></div></div>
+        </div>
+        <div class="kanban-col"><div class="kanban-col-head">Done <span class="kanban-count">2</span></div>
+          <div class="kanban-card"><div class="title">Logo Design</div><span class="tag tag-low">Low</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Karan</span></div></div>
+          <div class="kanban-card"><div class="title">Project Brief</div><span class="tag tag-low">Low</span><div class="foot"><span style="font-size:11.5px;color:var(--ink-400);">👤 Rahul</span></div></div>
+        </div>
+      </div>
+
+      <div id="tab-list" class="card hidden" style="padding:0;">
+        <table>
+          <tr><th>Task</th><th>Assignee</th><th>Priority</th><th>Status</th><th>Due Date</th></tr>
+          <tr><td>Competitor Analysis</td><td>Rahul</td><td><span class="tag tag-medium">Medium</span></td><td><span class="status-pill status-backlog">Backlog</span></td><td>Aug 20</td></tr>
+          <tr><td>Wireframe Design</td><td>Priya</td><td><span class="tag tag-high">High</span></td><td><span class="status-pill status-todo">To Do</span></td><td>Aug 22</td></tr>
+          <tr><td>API Integration</td><td>Aarthvi</td><td><span class="tag tag-high">High</span></td><td><span class="status-pill status-progress">In Progress</span></td><td>Aug 25</td></tr>
+          <tr><td>Database Setup</td><td>Aarthvi</td><td><span class="tag tag-medium">Medium</span></td><td><span class="status-pill status-progress">In Progress</span></td><td>Aug 25</td></tr>
+          <tr><td>Logo Design</td><td>Karan</td><td><span class="tag tag-low">Low</span></td><td><span class="status-pill status-done">Done</span></td><td>Aug 18</td></tr>
+          <tr><td>Project Brief</td><td>Rahul</td><td><span class="tag tag-low">Low</span></td><td><span class="status-pill status-done">Done</span></td><td>Aug 15</td></tr>
+        </table>
+      </div>
+
+      <div id="tab-gantt" class="card hidden">
+        <div class="gantt-row"><div class="gantt-label">Project Brief</div><div class="gantt-track"><div class="gantt-bar" style="left:2%;width:10%;background:var(--green);"></div></div></div>
+        <div class="gantt-row"><div class="gantt-label">Competitor Analysis</div><div class="gantt-track"><div class="gantt-bar" style="left:12%;width:8%;background:var(--green);"></div></div></div>
+        <div class="gantt-row"><div class="gantt-label">Wireframe Design</div><div class="gantt-track"><div class="gantt-bar" style="left:20%;width:12%;background:var(--red);"></div></div></div>
+        <div class="gantt-row"><div class="gantt-label">Homepage UI</div><div class="gantt-track"><div class="gantt-bar" style="left:32%;width:10%;background:var(--red);"></div></div></div>
+        <div class="gantt-row"><div class="gantt-label">API Integration</div><div class="gantt-track"><div class="gantt-bar" style="left:42%;width:14%;background:var(--blue);"></div></div></div>
+        <div class="gantt-row"><div class="gantt-label">Database Setup</div><div class="gantt-track"><div class="gantt-bar" style="left:44%;width:10%;background:var(--blue);"></div></div></div>
+        <div class="gantt-row"><div class="gantt-label">Testing Phase</div><div class="gantt-track"><div class="gantt-bar" style="left:58%;width:10%;background:var(--amber);"></div></div></div>
+        <div class="gantt-row" style="border-bottom:none;"><div class="gantt-label">Deployment</div><div class="gantt-track"><div class="gantt-bar" style="left:70%;width:8%;background:var(--violet-600);"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ---------- TASK DETAILS ---------- -->
+    <div class="page hidden" id="page-task">
+      <div class="page-head"><div><h1 class="page-title">API Integration</h1><p class="page-sub">Website Redesign</p></div><span onclick="setActive('board')" style="cursor:pointer;font-size:20px;">✕</span></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <div class="card">
+          <div style="margin-bottom:10px;"><b>Status:</b> <span class="status-pill status-progress">In Progress</span></div>
+          <div style="margin-bottom:10px;"><b>Priority:</b> <span class="tag tag-high">High</span></div>
+          <div style="margin-bottom:10px;"><b>Assignee:</b> Rahul</div>
+          <div style="margin-bottom:10px;"><b>Due Date:</b> Aug 25, 2026</div>
+          <div style="margin-bottom:6px;"><b>Description</b></div>
+          <p style="color:var(--ink-600);font-size:13.5px;">Integrate backend REST APIs for authentication, user management and dashboard data.</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:12px;">Comments</div>
+          <div style="margin-bottom:12px;"><b style="font-size:13px;">Priya</b> <span style="color:var(--ink-400);font-size:11.5px;">1h ago</span><p style="font-size:13px;margin:4px 0;">Need this API for dashboard.</p></div>
+          <div style="margin-bottom:12px;"><b style="font-size:13px;">Aarthvi</b> <span style="color:var(--ink-400);font-size:11.5px;">20m ago</span><p style="font-size:13px;margin:4px 0;">Working on it.</p></div>
+          <input class="field-input" style="margin:0;" placeholder="Write a comment...">
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- CALENDAR ---------- -->
+    <div class="page hidden" id="page-calendar">
+      <div class="page-head">
+        <div><h1 class="page-title">Calendar</h1><p class="page-sub">Plan deadlines, meetings, and project milestones.</p></div>
+        <button class="btn-primary" type="button" onclick="openCalendarEventForm()">+ Add Event</button>
+      </div>
+      <div class="calendar-summary">
+        <div class="calendar-summary-card"><span>Meetings</span><strong>04</strong></div>
+        <div class="calendar-summary-card"><span>Deadlines</span><strong>07</strong></div>
+        <div class="calendar-summary-card"><span>Milestones</span><strong>03</strong></div>
+      </div>
+      <div class="card calendar-card">
+        <div class="calendar-toolbar">
+          <div class="calendar-navigation">
+            <button class="btn-secondary calendar-nav-button" type="button" aria-label="Previous period" onclick="shiftCalendar(-1)">‹</button>
+            <button class="btn-secondary calendar-nav-button" type="button" aria-label="Next period" onclick="shiftCalendar(1)">›</button>
+            <button class="btn-secondary calendar-today-button" type="button" onclick="goToCalendarToday()">Today</button>
+            <h2 class="calendar-period" id="calendar-period"></h2>
+          </div>
+          <div class="tabs calendar-view-toggle" role="group" aria-label="Calendar view">
+            <button class="tab active" type="button" data-calendar-view="month" onclick="setCalendarView('month')">Month</button>
+            <button class="tab" type="button" data-calendar-view="week" onclick="setCalendarView('week')">Week</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calendar-grid"></div>
+      </div>
+
+      <div class="modal-overlay hidden" id="calendar-event-modal" role="presentation" onclick="handleCalendarModalBackdrop(event)">
+        <div class="modal calendar-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title">
+          <div class="calendar-modal-header">
+            <h2 id="calendar-modal-title">Event details</h2>
+            <button class="calendar-close-button" type="button" aria-label="Close" onclick="closeCalendarEventModal()">×</button>
+          </div>
+          <div id="calendar-event-details"></div>
+          <form id="calendar-event-form" class="hidden" onsubmit="saveCalendarEvent(event)">
+            <label class="field-label" for="calendar-event-name">Event name</label>
+            <input class="field-input" id="calendar-event-name" required maxlength="80" placeholder="e.g. Design review">
+            <div class="calendar-form-row">
+              <div>
+                <label class="field-label" for="calendar-event-date">Date</label>
+                <input class="field-input" id="calendar-event-date" type="date" required>
+              </div>
+              <div>
+                <label class="field-label" for="calendar-event-time">Time</label>
+                <input class="field-input" id="calendar-event-time" type="time" value="10:00">
+              </div>
+            </div>
+            <label class="field-label" for="calendar-event-type">Event type</label>
+            <select class="field-input" id="calendar-event-type">
+              <option value="meeting">Meeting</option>
+              <option value="task">Deadline</option>
+              <option value="milestone">Milestone</option>
+            </select>
+            <label class="field-label" for="calendar-event-project">Project</label>
+            <input class="field-input" id="calendar-event-project" maxlength="80" placeholder="Optional project name">
+            <label class="field-label" for="calendar-event-description">Notes</label>
+            <textarea class="field-input calendar-notes-input" id="calendar-event-description" maxlength="300" placeholder="Add details for your team"></textarea>
+            <div class="calendar-modal-actions">
+              <button class="btn-secondary" type="button" onclick="closeCalendarEventModal()">Cancel</button>
+              <button class="btn-primary" type="submit">Save event</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- AI ASSISTANT ---------- -->
+    <div class="page hidden" id="page-ai">
+      <div class="page-head"><div><h1 class="page-title">AI Assistant</h1><p class="page-sub">Get answers about project progress, tasks, and priorities.</p></div></div>
+      <div class="card ai-chat-card">
+        <div class="ai-chat-log" id="ai-chat-log" aria-live="polite" aria-label="Conversation with the Flowly AI assistant"></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button class="btn-secondary ai-prompt-button" type="button" data-ai-prompt="What should I prioritize next?">Prioritize tasks</button><button class="btn-secondary ai-prompt-button" type="button" data-ai-prompt="Give me a summary of my projects.">Summarize projects</button><button class="btn-secondary ai-prompt-button" type="button" data-ai-prompt="What tasks are overdue or blocked?">Find blockers</button>
+        </div>
+        <form class="ai-composer" onsubmit="sendAiMessage(event)">
+          <textarea class="field-input" id="ai-message-input" rows="1" maxlength="500" placeholder="Ask anything about your projects..." aria-label="Ask the AI assistant" oninput="updateAiSendButton()" onkeydown="handleAiComposerKeydown(event)"></textarea>
+          <button class="btn-primary ai-send-button" id="ai-send-button" type="submit" disabled>Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ---------- ANALYTICS ---------- -->
+    <div class="page hidden" id="page-analytics">
+      <div class="page-head"><div><h1 class="page-title">Analytics</h1><p class="page-sub">This month across all projects.</p></div></div>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="card"><div class="stat-num">128</div><div class="stat-label">Total Tasks</div></div>
+        <div class="card"><div class="stat-num">86</div><div class="stat-label">Completed</div></div>
+        <div class="card"><div class="stat-num">7</div><div class="stat-label">Overdue</div></div>
+        <div class="card"><div class="stat-num">78%</div><div class="stat-label">Productivity</div></div>
+      </div>
+      <div class="grid" style="grid-template-columns:2fr 1fr;">
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:14px;">Team Productivity</div>
+          <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Aarthvi</span><span>90%</span></div><div class="progress-bar"><div class="progress-fill" style="width:90%;"></div></div></div>
+          <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Rahul</span><span>60%</span></div><div class="progress-bar"><div class="progress-fill" style="width:60%;"></div></div></div>
+          <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Priya</span><span>75%</span></div><div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Karan</span><span>40%</span></div><div class="progress-bar"><div class="progress-fill" style="width:40%;"></div></div></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;align-items:center;">
+          <div style="font-weight:700;margin-bottom:14px;align-self:flex-start;">Tasks by Status</div>
+          <div class="donut"></div>
+          <div style="font-size:12px;margin-top:14px;color:var(--ink-600);">To Do 32 · In Progress 45 · Review 16 · Done 86</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TEAM ---------- -->
+    <div class="page hidden" id="page-team">
+      <div class="page-head"><div><h1 class="page-title">Team Members</h1><p class="page-sub">Everyone working on your projects.</p></div><button class="btn-primary">+ Invite Member</button></div>
+      <div class="card" style="padding:0;">
+        <table>
+          <tr><th>Name</th><th>Role</th><th>Projects</th><th>Tasks</th><th>Status</th></tr>
+          <tr><td>Aarthvi</td><td>Developer</td><td>3</td><td>18</td><td>🟢 Online</td></tr>
+          <tr><td>Rahul</td><td>Backend Developer</td><td>3</td><td>14</td><td>🟢 Online</td></tr>
+          <tr><td>Priya</td><td>UI/UX Designer</td><td>3</td><td>11</td><td>🟡 Away</td></tr>
+          <tr><td>Karan</td><td>QA Engineer</td><td>2</td><td>9</td><td>⚪ Offline</td></tr>
+          <tr><td>Neha</td><td>Project Manager</td><td>2</td><td>8</td><td>🟢 Online</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ---------- NOTIFICATIONS ---------- -->
+    <div class="page hidden" id="page-notifications">
+      <div class="page-head"><div><h1 class="page-title">Notifications</h1></div><a style="font-size:13px;font-weight:600;color:var(--violet-600);">Mark all as read</a></div>
+      <div class="card">
+        <div style="padding:10px 0;border-bottom:1px solid var(--ink-200);">You have 2 overdue tasks <div style="color:var(--ink-400);font-size:11.5px;">5m ago</div></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--ink-200);">Rahul assigned you a task "API Integration" <div style="color:var(--ink-400);font-size:11.5px;">15m ago</div></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--ink-200);">Priya commented on Homepage UI <div style="color:var(--ink-400);font-size:11.5px;">1h ago</div></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--ink-200);">Deadline tomorrow: UI Review <div style="color:var(--ink-400);font-size:11.5px;">2h ago</div></div>
+        <div style="padding:10px 0;">Karan completed Database Setup <div style="color:var(--ink-400);font-size:11.5px;">3h ago</div></div>
+      </div>
+    </div>
+
+    <!-- ---------- MESSAGES ---------- -->
+    <div class="page hidden" id="page-messages">
+      <div class="page-head"><h1 class="page-title">Messages</h1></div>
+      <div class="card messages-card" style="display:grid;grid-template-columns:220px 1fr;padding:0;overflow:hidden;height:420px;">
+        <div class="chat-contact-list" aria-label="Conversations">
+          <button class="chat-contact active" type="button" data-chat-user="rahul" onclick="selectChat('rahul')">Rahul</button>
+          <button class="chat-contact" type="button" data-chat-user="priya" onclick="selectChat('priya')">Priya</button>
+          <button class="chat-contact" type="button" data-chat-user="karan" onclick="selectChat('karan')">Karan</button>
+          <button class="chat-contact" type="button" data-chat-user="neha" onclick="selectChat('neha')">Neha</button>
+        </div>
+        <div class="chat-column">
+          <div class="chat-conversation-header" id="chat-conversation-header">Rahul</div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Conversation with Rahul"></div>
+          <form class="chat-composer" onsubmit="sendMessage(event)">
+            <textarea class="field-input" id="chat-message-input" maxlength="500" rows="1" autocomplete="off" aria-label="Type a message" placeholder="Type a message..." oninput="updateSendButton()" onkeydown="handleChatComposerKeydown(event)"></textarea>
+            <button class="btn-primary chat-send-button" id="chat-send-button" type="submit" disabled>Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <div class="page hidden" id="page-settings">
+      <div class="page-head"><h1 class="page-title">Settings</h1></div>
+      <div class="settings-shell">
+        <div class="card settings-sidebar">
+          <div class="settings-nav-item active" data-setting="profile" onclick="setSettingsView('profile')">👤 Profile</div>
+          <div class="settings-nav-item" data-setting="appearance" onclick="setSettingsView('appearance')">🎨 Appearance</div>
+          <div class="settings-nav-item" data-setting="notifications" onclick="setSettingsView('notifications')">🔔 Notifications</div>
+          <div class="settings-nav-item" data-setting="security" onclick="setSettingsView('security')">🔒 Security</div>
+          <div class="settings-nav-item" data-setting="members" onclick="setSettingsView('members')">👥 Members</div>
+          <div class="settings-nav-item" data-setting="billing" onclick="setSettingsView('billing')">💳 Billing</div>
+        </div>
+
+        <div class="card settings-content">
+          <div class="settings-panel" id="settings-profile">
+            <div class="settings-header">
+              <div class="avatar avatar-lg">A</div>
+              <div>
+                <h3>Profile</h3>
+                <p>Manage your personal information and workspace details.</p>
+              </div>
+            </div>
+            <div class="settings-grid two-col">
+              <div>
+                <label class="field-label">Full Name</label>
+                <input class="field-input" value="Aarthvi Gupta">
+              </div>
+              <div>
+                <label class="field-label">Display Name</label>
+                <input class="field-input" value="Aarthvi">
+              </div>
+              <div class="full-span">
+                <label class="field-label">Email</label>
+                <input class="field-input" value="aarthvi@example.com">
+              </div>
+              <div>
+                <label class="field-label">Role</label>
+                <input class="field-input" value="Product Manager">
+              </div>
+              <div>
+                <label class="field-label">Time Zone</label>
+                <input class="field-input" value="(GMT+05:30) Asia/Kolkata">
+              </div>
+            </div>
+            <div class="settings-actions">
+              <button class="btn-primary">Save Changes</button>
+              <button class="btn-secondary" onclick="logout()">Log out</button>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="settings-appearance">
+            <div class="settings-header">
+              <div class="settings-icon">🎨</div>
+              <div>
+                <h3>Appearance</h3>
+                <p>Customize the colors, layout, and visual experience.</p>
+              </div>
+            </div>
+            <div class="settings-grid two-col">
+              <div class="setting-block">
+                <div class="setting-label">Theme</div>
+                <div class="segmented-control">
+                  <button class="segment" type="button" data-theme-mode="light">Light</button>
+                  <button class="segment active" type="button" data-theme-mode="dark">Dark</button>
+                  <button class="segment" type="button" data-theme-mode="system">System</button>
+                </div>
+              </div>
+              <div class="setting-block">
+                <div class="setting-label">Interface Density</div>
+                <div class="segmented-control compact">
+                  <button class="segment" type="button" data-density-mode="comfortable">Comfortable</button>
+                  <button class="segment active" type="button" data-density-mode="compact">Compact</button>
+                </div>
+              </div>
+              <div class="setting-block full-span">
+                <div class="setting-label">Accent Color</div>
+                <div class="color-row">
+                  <span class="color-swatch active" style="background:#6d4bff;"></span>
+                  <span class="color-swatch" style="background:#3b82f6;"></span>
+                  <span class="color-swatch" style="background:#14b8a6;"></span>
+                  <span class="color-swatch" style="background:#f97316;"></span>
+                  <span class="color-swatch" style="background:#ec4899;"></span>
+                </div>
+              </div>
+            </div>
+            <div class="preview-box">
+              <div class="preview-topbar">
+                <div class="preview-brand">Flowly</div>
+                <div class="preview-actions"><span></span><span></span><span></span></div>
+              </div>
+              <div class="preview-body">
+                <div class="preview-sidebar"></div>
+                <div class="preview-content">
+                  <div class="preview-card"></div>
+                  <div class="preview-card short"></div>
+                  <div class="preview-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="settings-notifications">
+            <div class="settings-header">
+              <div class="settings-icon">🔔</div>
+              <div>
+                <h3>Notifications</h3>
+                <p>Choose what updates you want to receive across your workspace.</p>
+              </div>
+            </div>
+            <div class="setting-list">
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Project updates</div>
+                  <div class="setting-meta">Status changes, milestones, and deadlines</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span></span></label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Task assignments</div>
+                  <div class="setting-meta">Assigned tasks and due date reminders</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span></span></label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Mentions and comments</div>
+                  <div class="setting-meta">Replies, mentions, and approval requests</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span></span></label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Weekly summary</div>
+                  <div class="setting-meta">Digest of tasks, blockers, and progress</div>
+                </div>
+                <label class="switch"><input type="checkbox"><span></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="settings-security">
+            <div class="settings-header">
+              <div class="settings-icon">🔒</div>
+              <div>
+                <h3>Security</h3>
+                <p>Protect your account and control access from here.</p>
+              </div>
+            </div>
+            <div class="settings-grid two-col">
+              <div class="setting-block full-span">
+                <div class="setting-label">Change password</div>
+                <div class="stacked-fields">
+                  <input class="field-input" type="password" value="password123">
+                  <input class="field-input" type="password" placeholder="New password">
+                </div>
+              </div>
+              <div class="setting-block full-span">
+                <div class="setting-row no-border">
+                  <div>
+                    <div class="setting-title">Two-factor authentication</div>
+                    <div class="setting-meta">Required for team-wide admin access</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" checked><span></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="security-box">
+              <div class="security-title">Active sessions</div>
+              <div class="session-row">
+                <div>
+                  <strong>Current device</strong>
+                  <div class="setting-meta">Windows 11 · Chrome</div>
+                </div>
+                <span class="status-pill status-done">Active</span>
+              </div>
+              <div class="session-row">
+                <div>
+                  <strong>iPhone 14</strong>
+                  <div class="setting-meta">Safari · 2 hours ago</div>
+                </div>
+                <button class="btn-secondary small">Revoke</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="settings-members">
+            <div class="settings-header">
+              <div class="settings-icon">👥</div>
+              <div>
+                <h3>Members</h3>
+                <p>Manage roles, permissions, and invitations for your workspace.</p>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn-primary">Invite member</button>
+            </div>
+            <table class="member-table">
+              <tr><th>Name</th><th>Role</th><th>Access</th><th>Status</th></tr>
+              <tr><td>Aarthvi Gupta</td><td>Owner</td><td>Full Access</td><td><span class="status-pill status-done">Online</span></td></tr>
+              <tr><td>Rahul Verma</td><td>Developer</td><td>Project edit</td><td><span class="status-pill status-done">Online</span></td></tr>
+              <tr><td>Priya Nair</td><td>Designer</td><td>Review only</td><td><span class="status-pill status-progress">Away</span></td></tr>
+              <tr><td>Karan Mehta</td><td>QA</td><td>Tester</td><td><span class="status-pill status-backlog">Offline</span></td></tr>
+            </table>
+          </div>
+
+          <div class="settings-panel hidden" id="settings-billing">
+            <div class="settings-header">
+              <div class="settings-icon">💳</div>
+              <div>
+                <h3>Billing</h3>
+                <p>Review your plan, usage, and payment details.</p>
+              </div>
+            </div>
+            <div class="billing-grid">
+              <div class="billing-card highlight">
+                <div class="billing-label">Current Plan</div>
+                <div class="billing-plan">Flowly Pro</div>
+                <div class="billing-price">₹2,499<span>/month</span></div>
+                <button class="btn-secondary small">Manage subscription</button>
+              </div>
+              <div class="billing-card">
+                <div class="billing-label">Workspace Usage</div>
+                <div class="usage-row"><span>Projects</span><strong>18/25</strong></div>
+                <div class="usage-bar"><span style="width:72%"></span></div>
+                <div class="usage-row"><span>Members</span><strong>12/20</strong></div>
+                <div class="usage-bar"><span style="width:60%"></span></div>
+              </div>
+            </div>
+            <div class="security-box">
+              <div class="security-title">Payment method</div>
+              <div class="session-row payment-row">
+                <div>
+                  <strong>Visa ending in 4281</strong>
+                  <div class="setting-meta">Expires 09/29</div>
+                </div>
+                <button class="btn-secondary small">Update</button>
+              </div>
+            </div>
+            <div class="invoice-list">
+              <div class="invoice-item"><span>April 2026 invoice</span><strong>₹2,499</strong></div>
+              <div class="invoice-item"><span>March 2026 invoice</span><strong>₹2,499</strong></div>
+              <div class="invoice-item"><span>February 2026 invoice</span><strong>₹2,499</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="assistant-launcher">
+    <div class="assistant-greeting hidden" id="assistant-greeting" role="status" aria-live="polite">
+      <button class="assistant-greeting-close" type="button" aria-label="Dismiss greeting" onclick="dismissAssistantGreeting()">×</button>
+      <div class="assistant-greeting-eyebrow">FLOWLY ASSISTANT</div>
+      <p id="assistant-greeting-message"></p>
+      <button class="assistant-open-button" type="button" onclick="openAssistantFromGreeting()">Chat with AI <span aria-hidden="true">→</span></button>
+    </div>
+    <button class="assistant-launcher-button" type="button" aria-label="Open Flowly AI Assistant" aria-expanded="false" aria-controls="assistant-greeting" onclick="toggleAssistantGreeting()">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" fill="currentColor"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ---------- CREATE PROJECT MODAL ---------- -->
+<div id="modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:16px;"><b style="font-size:16px;">Create New Project</b><span onclick="closeModal()" style="cursor:pointer;">✕</span></div>
+    <label class="field-label" for="new-project-name">Project Name</label><input class="field-input" id="new-project-name" required maxlength="100" placeholder="Enter project name">
+    <label class="field-label" for="new-project-description">Description</label><input class="field-input" id="new-project-description" maxlength="250" placeholder="Describe your project">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><label class="field-label" for="new-project-start">Start Date</label><input class="field-input" id="new-project-start" type="date"></div>
+      <div><label class="field-label" for="new-project-due">Due Date</label><input class="field-input" id="new-project-due" type="date"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="createProject()">Create Project</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="task-modal" role="presentation" onclick="handleTaskModalBackdrop(event)">
+  <form class="modal task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title" onsubmit="createTask(event)">
+    <div class="calendar-modal-header">
+      <h2 id="task-modal-title">Create task</h2>
+      <button class="calendar-close-button" type="button" aria-label="Close" onclick="closeTaskModal()">×</button>
+    </div>
+    <label class="field-label" for="new-task-title">Task name</label>
+    <input class="field-input" id="new-task-title" required maxlength="100" placeholder="What needs to get done?">
+    <div class="calendar-form-row">
+      <div>
+        <label class="field-label" for="new-task-assignee">Assignee</label>
+        <select class="field-input" id="new-task-assignee">
+          <option>Aarthvi</option><option>Rahul</option><option>Priya</option><option>Karan</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="new-task-priority">Priority</label>
+        <select class="field-input" id="new-task-priority">
+          <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+        </select>
+      </div>
+    </div>
+    <div class="calendar-modal-actions">
+      <button class="btn-secondary" type="button" onclick="closeTaskModal()">Cancel</button>
+      <button class="btn-primary" type="submit">Create task</button>
+    </div>
+  </form>
+</div>
+
+<div class="shortcut-overlay hidden" id="shortcut-help" role="presentation" onclick="handleShortcutBackdrop(event)">
+  <section class="shortcut-panel" role="dialog" aria-modal="true" aria-labelledby="shortcut-title">
+    <div class="calendar-modal-header">
+      <div>
+        <h2 id="shortcut-title">Keyboard shortcuts</h2>
+        <p class="shortcut-subtitle">Quick actions to keep your flow moving.</p>
+      </div>
+      <button class="calendar-close-button" type="button" aria-label="Close" onclick="toggleShortcutHelp(false)">×</button>
+    </div>
+    <div class="shortcut-row"><span>New task</span><kbd>N</kbd></div>
+    <div class="shortcut-row"><span>Open chat</span><kbd>C</kbd></div>
+    <div class="shortcut-row"><span>Show this cheat sheet</span><kbd>?</kbd></div>
+    <div class="shortcut-row"><span>Close dialog</span><kbd>Esc</kbd></div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
